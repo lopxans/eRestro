@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}User Management{% endblock title %}
+
+{% block main %}
+
+<h1 class="page-title">User Management</h1>
+
+<div class="table-section layout_padding">
+    <div class="table-container">
+        <table id="userTable">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Staff</th>
+                    <th>Superuser</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr class="fade-in">
+                    <td>{{ u.username }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>{{ u.is_staff }}</td>
+                    <td>{{ u.is_superuser }}</td>
+                    <td><a href="{% url 'update_user' u.id %}" class="edit-btn">Edit</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+/* ===========================
+   GENERAL PAGE STYLE (Contact vibe)
+=========================== */
+.page-title {
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+    color: #f76d37;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #f76d37;
+    display: inline-block;
+}
+
+/* Table container */
+.table-section {
+    padding: 20px 0;
+    background: #f5f5f5;
+}
+
+.table-container {
+    overflow-x: auto;
+    max-width: 90%;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Table Styling */
+#userTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header */
+#userTable thead th {
+    background: linear-gradient(90deg, #f76d37, #f8b26a);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+}
+
+/* Rows */
+#userTable tbody tr {
+    background: #fff8f2;
+    transition: transform 0.3s, background 0.3s;
+    text-align: center;
+}
+
+/* Hover effect */
+#userTable tbody tr:hover {
+    background: #ffe6d6;
+    transform: scale(1.02);
+}
+
+/* Cells */
+#userTable td {
+    padding: 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Edit button */
+.edit-btn {
+    text-decoration: none;
+    background: #f76d37;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 10px;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.edit-btn:hover {
+    background: #f55a1c;
+    transform: scale(1.1);
+}
+
+/* Fade-in animation */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 0.8s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const rows = document.querySelectorAll("#userTable tbody tr");
+    rows.forEach((row, index) => {
+        row.style.animationDelay = `${index * 0.1}s`;
+    });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Recycle Bin{% endblock title %}
+
+{% block main %}
+
+<style>
+    /* ===========================
+   GENERAL PAGE STYLING
+=========================== */
+    .gallery_taital {
+        font-size: 40px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .gallery_text {
+        text-align: center;
+        font-size: 16px;
+        color: #666;
+    }
+
+    /* ===========================
+   TOP BUTTONS
+=========================== */
+    .top-buttons {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        justify-content: center;
+    }
+
+    .top-buttons .btn-restore-all {
+        background: #198754;
+        border-radius: 30px;
+        padding: 8px 20px;
+        color: white;
+        text-decoration: none;
+    }
+
+    .top-buttons .btn-clear-all {
+        background: #dc3545;
+        border-radius: 30px;
+        padding: 8px 20px;
+        color: white;
+        text-decoration: none;
+    }
+
+    .top-buttons .btn-restore-all:hover,
+    .top-buttons .btn-clear-all:hover {
+        opacity: 0.85;
+    }
+
+    /* ===========================
+   MENU CARD HIGH QUALITY LOOK
+=========================== */
+    .container_main {
+        position: relative;
+        background: #fff;
+        border-radius: 20px;
+        padding: 10px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+        transition: transform 0.2s ease;
+    }
+
+    .container_main:hover {
+        transform: translateY(-5px);
+    }
+
+    .container_main img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+
+    /* Price label */
+    .card-price {
+        font-size: 20px;
+        font-weight: bold;
+        color: #dc3545;
+    }
+
+    /* ===========================
+   DROPDOWN BUTTON
+=========================== */
+    .dropdown-custom button {
+        background: white;
+        border-radius: 50px;
+        padding: 5px 10px;
+        border: 1px solid #ddd;
+        font-size: 18px;
+    }
+
+    .dropdown-custom button:hover {
+        background: #f3f3f3;
+    }
+
+    /* Dropdown Menu */
+    .dropdown-menu-custom a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .dropdown-menu-custom a i {
+        font-size: 18px;
+    }
+
+    .dropdown-menu-custom a:hover {
+        background: #e9ecef;
+    }
+</style>
+
+<div class="gallery_section layout_padding">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="row mb-4">
+            <div class="col-sm-12 text-center">
+                <h1 class="gallery_taital">Recycle Bin</h1>
+                <p class="gallery_text">
+                    Here are all the deleted menu items. You can restore or permanently delete them.
+                </p>
+            </div>
+        </div>
+
+        <!-- Top Buttons -->
+        <div class="top-buttons mb-4">
+            <a href="{% url 'menu_all_restore' %}" class="btn-restore-all"
+                onclick="return confirm('Restore all items?');">♻️ Restore All</a>
+            <a href="{% url 'clear_all' %}" class="btn-clear-all"
+                onclick="return confirm('Delete all items permanently?');">🗑️ Clear All</a>
+        </div>
+
+        <!-- Deleted Menu Cards -->
+        <div class="gallery_section_2">
+            <div class="row">
+                {% for item in deleted_menus %}
+                <div class="col-md-4 mb-4">
+                    <div class="container_main">
+
+                        <img src="{{ item.image.url }}" alt="{{ item.name }}">
+
+                        <h4 class="mt-2">{{ item.name }}</h4>
+                        <p class="card-price">रु {{ item.price }}</p>
+
+                        <!-- Dropdown -->
+                        <div class="dropdown dropdown-custom position-absolute top-0 end-0 m-2">
+                            <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                &#x22EE;
+                            </button>
+
+                            <ul class="dropdown-menu dropdown-menu-custom">
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'menu_restore' item.id %}"
+                                        onclick="return confirm('Restore this item?');">
+                                        <i class="fa fa-undo"></i> Restore
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'menu_hard_delete' item.id %}"
+                                        onclick="return confirm('Delete permanently?');">
+                                        <i class="fa fa-trash"></i> Delete Permanently
+                                    </a>
+                                </li>
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+
+                {% empty %}
+                <div class="col-12 text-center">
+                    <p>No items in Recycle Bin.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'menu' %}" class="btn btn-secondary">⬅️ Back to Menu</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock main %}

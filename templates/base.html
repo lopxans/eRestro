@@ -1,0 +1,268 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <!-- basic -->
+   <meta charset="utf-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <!-- mobile metas -->
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+   <!-- site metas -->
+   <link rel="stylesheet" href="{% static 'css/s.css' %}">
+   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+   <title>
+      {% block title %}
+      Restro
+      {% endblock title %}
+   </title>
+   <meta name="keywords" content="">
+   <meta name="description" content="">
+   <meta name="author" content="">
+
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css"
+      media="screen">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+
+   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+   <style>
+      /* Navbar Styling */
+      .new_navbar {
+         background-color: rgba(0, 0, 0, 0.85);
+         padding: 8px 0;
+      }
+
+      .brand-logo {
+         font-size: 28px;
+         color: #f76d37 !important;
+         font-weight: bold;
+      }
+
+      .nav-link {
+         color: #fff !important;
+         font-weight: 500;
+         margin-right: 15px;
+         transition: all 0.3s ease;
+      }
+
+      .nav-link:hover {
+         color: #f76d37 !important;
+      }
+
+      .nav-link.active_link {
+         color: white !important;
+         background-color: #f76d37 !important;
+         border-radius: 5px;
+         padding: 6px 12px;
+      }
+
+      /* Second Navbar */
+      .second-navbar {
+         background-color: rgb(205, 80, 80);
+         padding: 10px 0;
+      }
+
+      .search-bar input {
+         width: 100%;
+         max-width: 500px;
+         border-radius: 50px;
+         border: none;
+         padding: 8px 18px;
+      }
+
+      .search-btn {
+         border-radius: 50px;
+         padding: 8px 18px;
+         background-color: white;
+         color: rgb(205, 80, 80);
+         font-weight: bold;
+      }
+
+      .icon-btn {
+         position: relative;
+         color: white;
+         margin-right: 20px;
+         font-size: 20px;
+      }
+
+      .icon-badge {
+         position: absolute;
+         top: -6px;
+         right: -8px;
+         background-color: #fff;
+         color: #f76d37;
+         border-radius: 50%;
+         padding: 2px 6px;
+         font-size: 12px;
+         font-weight: bold;
+      }
+
+      @media (max-width: 768px) {
+         .search-bar input {
+            max-width: 100%;
+         }
+         .icon-btn {
+            margin-right: 10px;
+         }
+      }
+   </style>
+</head>
+
+<body>
+
+   <!-- ========== FIRST NAVBAR ========== -->
+   <nav class="navbar navbar-expand-lg new_navbar" data-bs-theme="dark">
+      <div class="container-fluid px-4">
+         <a class="navbar-brand brand-logo" href="{% url 'home' %}"><b>M</b>OMOS</a>
+
+         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+         </button>
+
+         <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+               <li class="nav-item"><a class="nav-link {% if request.path == '/about/' %}active_link{% endif %}" href="{% url 'about' %}">About Us</a></li>
+               <li class="nav-item"><a class="nav-link {% if request.path == '/menu/' %}active_link{% endif %}" href="{% url 'menu' %}">Our Menu</a></li>
+               <li class="nav-item"><a class="nav-link {% if request.path == '/services/' %}active_link{% endif %}" href="{% url 'services' %}">Our Services</a></li>
+               <li class="nav-item"><a class="nav-link {% if request.path == '/allergy/' %}active_link{% endif %}" href="{% url 'allergy' %}">Allergy Advice</a></li>
+               <li class="nav-item"><a class="nav-link {% if request.path == '/contact/' %}active_link{% endif %}" href="{% url 'contact' %}">Contact Us</a></li>
+            </ul>
+
+            <ul class="navbar-nav ms-auto align-items-center">
+               <!-- Notification Icon -->
+               <!-- <li class="nav-item">
+                  <a href="" class="icon-btn"><i class="fa-solid fa-bell"></i><span class="icon-badge">3</span></a>
+               </li> -->
+
+               <!-- Cart Icon -->
+               <!-- <li class="nav-item">
+                  <a href="" class="icon-btn"><i class="fa-solid fa-cart-shopping"></i><span class="icon-badge">2</span></a>
+               </li> -->
+
+               <!-- Account Dropdown -->
+               <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle text-white fw-semibold" href="#" id="accountDropdown" role="button"
+                     data-bs-toggle="dropdown" aria-expanded="false">
+                     <i class="fa fa-user me-1"></i> Account
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-3 p-2" aria-labelledby="accountDropdown" style="min-width: 180px;">
+                     {% if user.is_authenticated %}
+                        <li><a class="dropdown-item py-2 rounded" href="{% url "profile" %}">Profile</a></li>
+                        {% if user.is_superuser %}
+                           <li><a class="dropdown-item py-2 rounded" href="{% url "manage_users" %}">Users</a></li>
+                        {% endif %}
+                        <li><a class="dropdown-item py-2 rounded text-danger fw-semibold" href="{% url "logout" %}"><i class="fa fa-sign-out me-1"></i> Logout</a></li>
+                     {% else %}
+                        <li><a class="dropdown-item py-2 rounded" href="{% url "login" %}">Login</a></li>
+                        <li><a class="dropdown-item py-2 rounded" href="{% url "register" %}">Register</a></li>
+                     {% endif %}
+                  </ul>
+               </li>
+            </ul>
+         </div>
+      </div>
+   </nav>
+
+   <nav class="second-navbar">
+      <div class="container text-center">
+         <form class="d-flex justify-content-center align-items-center search-bar" method="GET" action="{% url "menu" %}">
+            <input type="text" name="searched" class="form-control" placeholder="Search for momos, drinks, or offers..." value="{{ searched }}">
+            <button class="btn search-btn ms-2" type="submit"><i class="fa fa-search me-1"></i>Search</button>
+         </form>
+      </div>
+   </nav>
+
+
+   <!-- ======= PAGE CONTENT ======= -->
+   <div>
+      {% block main %}{% endblock main %}
+   </div>
+
+   <!-- ======= FOOTER ======= -->
+   <div class="footer_section layout_padding" data-aos="fade-up" data-aos-duration="1000">
+      <div class="container">
+         <div class="row">
+            <div class="col-lg-3 col-sm-6">
+               <h3 class="useful_text">About</h3>
+               <p class="footer_text">We at <b>MOMOS</b> are passionate about bringing you the authentic taste of Nepal through our momos.</p>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+               <h3 class="useful_text"><b style="color: #f76d37;">M</b>OMOS</h3>
+               <div class="footer_menu">
+                  <ul>
+                     <li><a href="{% url 'home' %}">Home</a></li>
+                     <li><a href="{% url 'about' %}">About Us</a></li>
+                     <li><a href="{% url 'menu' %}">Our Menu</a></li>
+                     <li><a href="{% url 'services' %}">Our Services</a></li>
+                     <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                  </ul>
+               </div>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+               <h3 class="useful_text">Legals</h3>
+               <div class="footer_menu">
+                  <ul>
+                     <li><a href="#">Terms & Conditions</a></li>
+                     <li><a href="#">Privacy</a></li>
+                     <li><a href="#">Policy</a></li>
+                     <li><a href="#">Support</a></li>
+                  </ul>
+               </div>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+               <h3 class="useful_text">Contact Us</h3>
+               <ul class="location_text">
+                  <li><i class="fa fa-map-marker"></i> Roshi-2, Kavre</li>
+                  <li><i class="fa fa-phone"></i> +9779812148315</li>
+                  <li><i class="fa fa-envelope"></i> lopxans@gmail.com</li>
+               </ul>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <div class="copyright_section">
+      <div class="container">
+         <p class="copyright_text">2023 All Rights Reserved. Design by <a href="#">Sulav Tamang</a></p>
+      </div>
+   </div>
+<!-- Javascript files-->
+   <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"></script>
+
+   <script src=""></script>
+
+   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+   <script>
+      setTimeout(() => {
+         var time = document.getElementById('timer');
+         if (time) {
+            time.style.display = "none";
+         }
+      }, 5000);
+      AOS.init();
+   </script>
+
+   <!-- sidebar -->
+   <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+      integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+      crossorigin="anonymous"></script>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+      crossorigin="anonymous"></script>
+
+   <script src="https://kit.fontawesome.com/b52396679f.js" crossorigin="anonymous"></script>
+
+</body>
+
+</html>

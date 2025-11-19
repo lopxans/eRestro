@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Allergy Advice{% endblock title %}
+
+{% block main %}
+<!-- Allergy Advice Section -->
+<div class="services_section layout_padding">
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12 text-center">
+        <h1 class="services_taital text-danger" data-aos="fade-up" data-aos-duration="1000">
+          Allergy Advice
+        </h1>
+        <p class="services_text" data-aos="fade-up" data-aos-duration="1000">
+          We care about your health and safety
+        </p>
+        <p class="services_text" data-aos="fade-up" data-aos-duration="1000">
+          Enjoy the freshest and healthiest momos made with high-quality ingredients.
+        </p>
+        <p class="services_text" data-aos="fade-up" data-aos-duration="1000">
+          Always check below for our ingredient listings.
+        </p>
+      </div>
+    </div>
+
+    <!-- Hero Image -->
+    <div class="text-center mb-5" data-aos="fade-up" data-aos-duration="1000">
+      <img src="{% static 'images/green_veg.jpeg' %}" alt="Allergy Info" class="img-fluid rounded shadow hero-image" />
+    </div>
+
+    <!-- Ingredient Cards -->
+    <div class="services_section_2">
+      <div class="row gy-4 justify-content-center">
+
+        <!-- Dough -->
+        <div class="col-lg-4 col-md-6 col-sm-12">
+          <div class="box_main hover-gradient" data-aos="fade-up" data-aos-duration="1000">
+            <div class="icon_container mb-3">
+              <img src="{% static 'images/dough.jpg' %}" alt="Dough" class="icon_img">
+            </div>
+            <h3 class="decorate_text">For the Dough</h3>
+            <ul class="tation_text list-unstyled ps-3">
+              <li>• Wheat flour</li>
+              <li>• Water</li>
+              <li>• Vegetable oil (soy-based)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Chicken Filling -->
+        <div class="col-lg-4 col-md-6 col-sm-12">
+          <div class="box_main hover-gradient" data-aos="fade-up" data-aos-duration="1000">
+            <div class="icon_container mb-3">
+              <img src="{% static 'images/chicken_filling.jpg' %}" alt="Chicken Filling" class="icon_img">
+            </div>
+            <h3 class="decorate_text">For the Chicken Filling</h3>
+            <ul class="tation_text list-unstyled ps-3">
+              <li>• Minced chicken</li>
+              <li>• Onion & garlic</li>
+              <li>• Ginger paste</li>
+              <li>• Salt & spices</li>
+              <li>• Soy sauce</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Veg Filling -->
+        <div class="col-lg-4 col-md-6 col-sm-12">
+          <div class="box_main hover-gradient" data-aos="fade-up" data-aos-duration="1000">
+            <div class="icon_container mb-3">
+              <img src="{% static 'images/vegi_filling.jpg' %}" alt="Vegetarian Filling" class="icon_img">
+            </div>
+            <h3 class="decorate_text">For the Vegetarian Filling</h3>
+            <ul class="tation_text list-unstyled ps-3">
+              <li>• Cabbage, carrot, green peas</li>
+              <li>• Onion, garlic, ginger</li>
+              <li>• Salt & spices</li>
+              <li>• Soy sauce</li>
+              <li>• Vegetable oil</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Chili Sauce -->
+        <div class="col-lg-4 col-md-6 col-sm-12">
+          <div class="box_main hover-gradient" data-aos="fade-up" data-aos-duration="1000">
+            <div class="icon_container mb-3">
+              <img src="{% static 'images/chilli_sauce.jpg' %}" alt="Chili Sauce" class="icon_img">
+            </div>
+            <h3 class="decorate_text">For the Chili Sauce</h3>
+            <ul class="tation_text list-unstyled ps-3">
+              <li>• Red chilies, tomato puree</li>
+              <li>• Garlic & vinegar</li>
+              <li>• Salt, sugar</li>
+              <li>• Sesame oil</li>
+              <li>• Water</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Allergy Notice -->
+    <div class="mt-5 text-center" data-aos="fade-up" data-aos-duration="1000">
+      <h4 class="decorate_text text-danger mb-3">⚠️ Allergy Notice</h4>
+      <div class="allergy-box mx-auto p-4 rounded shadow-sm">
+        <p class="tation_text mb-2">
+          Our products are prepared in a kitchen that handles <strong>wheat, soy, sesame, and dairy</strong>
+          ingredients.
+        </p>
+        <p class="tation_text mb-2">
+          While we take utmost care to avoid cross-contamination, traces of allergens may still be present.
+        </p>
+        <p class="tation_text mb-0">
+          If you have any food allergies, please inform our staff <strong>before placing your order</strong>.
+        </p>
+      </div>
+    </div>
+
+    <!-- QR Code -->
+    <div class="text-center mt-5" data-aos="fade-up" data-aos-duration="1000">
+      <h5 class="decorate_text">Scan the QR Code</h5>
+      <img src="{% static 'images/qr.jpeg' %}" alt="QR Code" class="img-fluid mt-3 qr-border" style="max-width:150px;">
+      <p class="text-danger fw-semibold mt-2">SCAN ME 📱</p>
+    </div>
+  </div>
+</div>
+
+<!-- Custom CSS -->
+<style>
+  .services_section {
+    background-color: #ffffff;
+    padding: 60px 0;
+  }
+
+  .services_taital {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+
+  .services_text {
+    color: #444;
+    font-size: 1rem;
+    margin-bottom: 15px;
+  }
+
+  .box_main {
+    background: #f49768;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    padding: 30px 25px;
+    transition: all 0.4s ease;
+  }
+
+  .box_main:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .hover-gradient:hover {
+    background: linear-gradient(135deg, #fff6f0, #ffe4d6);
+  }
+
+  .icon_container {
+    display: flex;
+    justify-content: center;
+  }
+
+  .icon_img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .decorate_text {
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    color: #333;
+  }
+
+  .tation_text {
+    font-size: 0.95rem;
+    color: #333;
+    /* Changed to darker text for visibility */
+  }
+
+  /* Allergy box */
+  .allergy-box {
+    background-color: #fff3e6;
+    border-left: 5px solid #f76d37;
+    max-width: 700px;
+    text-align: left;
+  }
+
+  /* Hero image */
+  .hero-image {
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  /* QR code */
+  .qr-border {
+    border: 2px dashed #f76d37;
+    border-radius: 12px;
+    padding: 10px;
+    background-color: #fff;
+  }
+
+  @media (max-width: 768px) {
+    .services_taital {
+      font-size: 2rem;
+    }
+
+    .box_main {
+      padding: 20px;
+    }
+
+    .decorate_text {
+      font-size: 1.15rem;
+    }
+
+    .icon_img {
+      width: 50px;
+      height: 50px;
+    }
+  }
+</style>
+{% endblock main %}

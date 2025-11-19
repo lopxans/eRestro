@@ -1,0 +1,8 @@
+| App Name         | Purpose Description                                                               |
+| ---------------- | --------------------------------------------------------------------------------- |
+| **core**         | Contains all static informational pages like Home, About, Services, and Allergy.  |
+| **menu**         | Manages and displays the restaurant’s food items and categories on the Menu page. |
+| **contact**      | Handles user contact forms and message submissions to the restaurant.             |
+| **accounts**     | Manages user authentication — Login, Signup, and Profile management.              |
+| **order**        | Handles cart functionality, order placement, checkout, and payment processing.    |
+| **notification** | Sends and manages alerts for order updates, offers, and system messages.          |

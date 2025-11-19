@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+About Page
+{% endblock title %}
+
+{% block main %}
+<!-- About Section Start -->
+<div class="about_section layout_padding py-5">
+   <div class="container">
+      <div class="row align-items-center">
+         <!-- Left Text Section -->
+         <div class="col-md-6 mb-4 mb-md-0">
+            <div class="about_taital_main">
+               <h2 class="about_taital mb-3">About Us</h2>
+               <p class="about_text">
+                  We at <b style="color: #f76d37;">M</b>OMOS are passionate about bringing you the authentic taste of
+                  Nepal through our momos.
+                  Made with fresh, high-quality ingredients and following traditional recipes,
+                  our momos are bursting with flavor and sure to tantalize your taste buds.
+                  Whether you're a momo aficionado or a curious newcomer, we offer a warm and welcoming
+                  atmosphere where you can savor this delicious Nepalese dish.
+                  Come experience the magic of momos and embark on a culinary journey to Nepal!
+               </p>
+               <div class="read_bt mt-3">
+                  <a href="#" class="btn btn-outline-warning px-4 py-2 rounded-pill">Read More</a>
+               </div>
+            </div>
+         </div>
+
+         <!-- Right Image Section -->
+         <div class="col-md-6">
+            <div class="about_img text-center">
+               <img 
+                  src="{% static 'images/141.jpg' %}" 
+                  alt="About Us Image"
+                  class="img-fluid rounded-3 shadow"
+                  style="max-width: 60%; height: auto; object-fit: cover; border: none;"
+               >
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+<!-- About Section End -->
+{% endblock main %}

@@ -1,0 +1,23 @@
+Namaste {{ name }},
+
+Prya ko buda Sulav ko taraf bata yo email pathaeko ho.  
+Yo Priya ko hotel ko official contact support ho.
+
+Hajur le hamilai message pathaunu bhako ma dhanyabaad.
+
+Hajur le bujhauna khojeko kura:
+----------------------------------------------------------------
+Name: {{ name }}
+Email: {{ email }}
+Phone Number: {{ number }}
+Message: {{ message }}
+----------------------------------------------------------------
+
+Hajur lai ke–ke chahine ho?  
+Hamile ramro bhako items ko list pani provide garna sakchhau.
+
+Feri hamro email ma hajur ko number chhode hunuhunxa —  
+hamile direct call garera help gardinchau.
+
+Thank you so much!  
+Priya Hotel Team

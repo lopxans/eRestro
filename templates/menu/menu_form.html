@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Menu Form{% endblock title %}
+
+{% block main %}
+
+<style>
+    /* ===== Form Container ===== */
+    .form-container {
+        background: #282525;
+        padding: 50px 30px;
+        border-radius: 20px;
+        color: white;
+        max-width: 700px;
+        margin: 50px auto;
+    }
+
+    /* ===== Heading ===== */
+    .form-container h1 {
+        font-size: 50px;
+        border-bottom: 3px solid #f76d37;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    /* ===== Inputs ===== */
+    .form-container input,
+    .form-container textarea,
+    .form-container select {
+        width: 100%;
+        padding: 15px 10px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        border: none;
+        font-size: 16px;
+        background-color: #000; /* dark black typing area */
+        color: #fff; /* typed text white */
+    }
+
+    /* Placeholder color */
+    .form-container input::placeholder,
+    .form-container textarea::placeholder {
+        color: #666; /* faint grey placeholder */
+        opacity: 1;
+    }
+
+    /* Textarea height */
+    .form-container textarea {
+        min-height: 150px;
+        resize: none;
+    }
+
+    /* ===== Submit Button ===== */
+    .send-button {
+        background: linear-gradient(135deg, #cd4f4c, #f76d37);
+        border: none;
+        padding: 15px 40px;
+        font-size: 18px;
+        font-weight: bold;
+        color: white;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .send-button:hover {
+        background: linear-gradient(135deg, #f76d37, #cd4f4c);
+        transform: scale(1.05);
+    }
+
+    /* ===== Error Styling ===== */
+    .text-danger {
+        color: yellow;
+        font-size: 0.9rem;
+        margin-top: -15px;
+        margin-bottom: 15px;
+        display: block;
+    }
+</style>
+
+<div class="form-container">
+    <form method="POST" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <h1>
+            {{ form.instance.pk|yesno:"Update Menu Item,Add New Menu Item" }}
+        </h1>
+
+        {% for field in form %}
+        {% if field.widget.input_type != 'hidden' %}
+        {{ field }}
+        {% if field.errors %}
+        <span class="text-danger">{{ field.errors.0 }}</span>
+        {% endif %}
+        {% endif %}
+        {% endfor %}
+
+        <input type="submit" value="{{ form.instance.pk|yesno:" Update,Create" }}" class="send-button">
+    </form>
+</div>
+
+{% endblock main %}

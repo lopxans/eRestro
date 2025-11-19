@@ -1,0 +1,54 @@
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show custom-alert" role="alert">
+      <i class="bi bi-info-circle-fill me-2"></i> 
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<!-- Custom CSS -->
+<style>
+  .custom-alert {
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 18px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    transition: all 0.3s ease-in-out;
+  }
+
+  .custom-alert:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.15);
+  }
+
+  /* Success */
+  .alert-success {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: #fff;
+    border: none;
+  }
+
+  /* Error */
+  .alert-error, .alert-danger {
+    background: linear-gradient(135deg, #dc3545, #fd6b6b);
+    color: #fff;
+    border: none;
+  }
+
+  /* Warning */
+  .alert-warning {
+    background: linear-gradient(135deg, #ffc107, #ffcd39);
+    color: #000;
+    border: none;
+  }
+
+  /* Info */
+  .alert-info {
+    background: linear-gradient(135deg, #0dcaf0, #0d6efd);
+    color: #fff;
+    border: none;
+  }
+</style>

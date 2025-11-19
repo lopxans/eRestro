@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Menu Page{% endblock title %}
+
+{% block main %}
+
+<style>
+/* ===========================
+   GENERAL PAGE STYLING
+=========================== */
+.gallery_taital {
+    font-size: 40px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.gallery_text {
+    text-align: center;
+    font-size: 16px;
+    color: #666;
+}
+
+/* ===========================
+   TOP BUTTONS
+=========================== */
+.top-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.top-buttons .btn-add {
+    background: #0d6efd;
+    border-radius: 30px;
+    padding: 8px 20px;
+    color: white;
+    text-decoration: none;
+}
+
+.top-buttons .btn-bin {
+    background: #6c757d;
+    border-radius: 30px;
+    padding: 8px 20px;
+    color: white;
+    text-decoration: none;
+}
+
+.top-buttons .btn-add:hover,
+.top-buttons .btn-bin:hover {
+    opacity: 0.85;
+}
+
+/* ===========================
+   MENU CARD
+=========================== */
+.container_main {
+    position: relative;
+    background: #fff;
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.container_main:hover {
+    transform: translateY(-5px);
+}
+
+.container_main img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.card-price {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    color: green;
+}
+
+/* ===========================
+   DROPDOWN
+=========================== */
+.dropdown-custom button {
+    background: white;
+    border-radius: 50px;
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    font-size: 18px;
+}
+
+.dropdown-custom button:hover {
+    background: #f3f3f3;
+}
+
+.dropdown-menu-custom a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dropdown-menu-custom a:hover {
+    background: #e9ecef;
+}
+
+/* ===========================
+   QR IMAGE
+=========================== */
+.qr-image img {
+    width: 150px;
+    height: 150px;
+    border-radius: 20px;
+}
+</style>
+
+
+<div class="gallery_section layout_padding">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="row">
+            <div class="col-sm-12">
+                <h1 class="gallery_taital">Our Menu</h1>
+                <p class="gallery_text">
+                    <span style="color:red">Our menu is more than just momos</span><br>
+                    With a variety of dishes to cater to all tastes and preferences.
+                </p>
+            </div>
+        </div>
+
+        <!-- QR -->
+        <div class="text-center mb-4">
+            <h1 class="just">Scan the QR code</h1>
+            <div class="qr-image">
+                <img src="{% static 'images/qr.jpeg' %}" alt="QR code">
+            </div>
+        </div>
+
+        <!-- TOP BUTTONS → Superuser/Staff Only -->
+        {% if user.is_superuser or user.is_staff %}
+        <div class="top-buttons mb-4">
+            <a href="{% url 'menu_create' %}" class="btn-add">➕ Add New Item</a>
+            <a href="{% url 'recycle' %}" class="btn-bin">🗑️ Recycle Bin</a>
+        </div>
+        {% endif %}
+
+        <!-- Menu Cards -->
+        <div class="gallery_section_2">
+            <div class="row">
+
+                {% for item in menus %}
+                <div class="col-md-4 mb-4">
+                    <div class="container_main">
+
+                        <img src="{{ item.image.url }}" alt="{{ item.name }}">
+
+                        <h4 class="mt-2 text-center">{{ item.name }}</h4>
+                        <p class="card-price">रु {{ item.price }}</p>
+
+                        <!-- Dropdown -->
+                        <div class="dropdown dropdown-custom position-absolute top-0 end-0 m-2">
+                            <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                &#x22EE;
+                            </button>
+
+                            <ul class="dropdown-menu dropdown-menu-custom">
+
+                                <!-- EDIT → Superuser/Staff Only -->
+                                {% if user.is_superuser or user.is_staff %}
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'menu_update' item.id %}">
+                                        <i class="fa fa-edit"></i> Edit
+                                    </a>
+                                </li>
+                                {% endif %}
+
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'menu_detail' item.id %}">
+                                        <i class="fa fa-eye"></i> View
+                                    </a>
+                                </li>
+
+                                <!-- DELETE → Superuser/Staff Only -->
+                                {% if user.is_superuser or user.is_staff %}
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'menu_soft_delete' item.id %}"
+                                       onclick="return confirm('Move to Recycle Bin?');">
+                                        <i class="fa fa-trash"></i> Delete
+                                    </a>
+                                </li>
+                                {% endif %}
+
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+                {% empty %}
+                <div class="col-12">
+                    <p>No menu items available. <a href="{% url 'menu_create' %}">Add one now</a>.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+        </div>
+
+        <div class="seemore_bt text-center mt-4">
+            <a href="#">See More</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock main %}

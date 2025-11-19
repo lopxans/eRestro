@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block main %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg rounded-4 p-4 form-card">
+        <h3 class="text-center mb-4">Edit Profile</h3>
+        <hr>
+
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+
+          <h5 class="mt-3 mb-2">User Info</h5>
+          {% for field in user_form %}
+            <div class="mb-3">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}
+                <div class="text-danger">{{ field.errors.0 }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+
+          <h5 class="mt-3 mb-2">Profile Info</h5>
+          {% for field in profile_form %}
+            <div class="mb-3">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}
+                <div class="text-danger">{{ field.errors.0 }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+
+          <button type="submit" class="btn btn-gradient w-100 mt-3">Save Changes</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ================= Form Card Styling ================= */
+  .form-card { 
+      border: none; 
+      border-radius: 1rem; 
+      overflow: hidden; 
+  }
+  .form-card h3 { 
+      font-weight: bold; 
+      color: #6e0404; 
+  }
+
+  /* ===== Input Fields Styling ===== */
+  form label { 
+      font-weight: 600; 
+      margin-top: 0.5rem; 
+      display: block; 
+  }
+  form input, form select, form textarea {
+      border: 2px solid #cd4f4c; 
+      border-radius: 0.5rem; 
+      padding: 0.6rem; 
+      width: 100%; 
+      transition: all 0.3s ease;
+  }
+  form input:focus, form select:focus, form textarea:focus { 
+      border-color: #6e0404; 
+      box-shadow: 0 0 5px rgba(110,4,4,0.5); 
+      outline: none;
+  }
+  .text-danger { font-size: 0.9rem; }
+
+  /* ===== Button Gradient ===== */
+  .btn-gradient { 
+      background: linear-gradient(135deg, #cd4f4c, #6e0404); 
+      border: none; 
+      color: #fff; 
+      font-weight: 600; 
+      transition: all 0.3s ease; 
+  }
+  .btn-gradient:hover { 
+      background: linear-gradient(135deg, #6e0404, #cd4f4c); 
+      transform: scale(1.05); 
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ menu.name }} Details{% endblock title %}
+
+{% block main %}
+
+<style>
+/* ===========================
+   DETAIL PAGE STYLING
+=========================== */
+.detail-container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+}
+
+.detail-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.detail-title {
+    font-size: 36px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.detail-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: green;
+    text-align: center;
+    margin: 10px 0;
+}
+
+.detail-description {
+    font-size: 16px;
+    color: #555;
+    text-align: justify;
+    margin: 20px 0;
+}
+
+.detail-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.detail-buttons a {
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-edit {
+    background: #0d6efd;
+}
+
+.btn-delete {
+    background: #dc3545;
+}
+
+.btn-edit:hover,
+.btn-delete:hover {
+    opacity: 0.85;
+}
+
+/* QR Section */
+.qr-section {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.qr-section img {
+    width: 150px;
+    height: 150px;
+    border-radius: 20px;
+}
+</style>
+
+<div class="detail-container">
+    <!-- Image -->
+    <img src="{{ menu.image.url }}" alt="{{ menu.name }}" class="detail-image">
+
+    <!-- Title & Price -->
+    <h1 class="detail-title">{{ menu.name }}</h1>
+    <p class="detail-price">रु {{ menu.price }}</p>
+
+    <!-- Description -->
+    <p class="detail-description">{{ menu.description }}</p>
+
+    <!-- Buttons -->
+    <div class="detail-buttons">
+        <a href="{% url 'menu_update' menu.id %}" class="btn-edit">✏️ Edit</a>
+        <a href="{% url 'menu_soft_delete' menu.id %}" class="btn-delete"
+           onclick="return confirm('Move this item to Recycle Bin?');">🗑️ Delete</a>
+    </div>
+
+    <!-- QR -->
+    <div class="qr-section">
+        <h3>Scan QR Code</h3>
+        <img src="{% static 'images/qr.jpeg' %}" alt="QR code">
+    </div>
+</div>
+        <div class="text-center mt-4">
+            <a href="{% url 'menu' %}" class="btn btn-secondary">⬅️ Back to Menu</a>
+        </div>
+{% endblock main %}

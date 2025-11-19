@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+Contact Page
+{% endblock title %}
+
+{% block main %}
+
+<!-- contact section start -->
+<div class="contact_section layout_padding">
+   <div class="container">
+      <h1 class="contact_text">Our Contact</h1>
+      <p class="pin">GET IN TOUCH</p>
+      <p class="pin"><span style='color:red'>Our Friendly Team </span>would love to hear from you</p>
+
+   </div>
+</div>
+
+
+<div class="services_section_2">
+   <div class="row">
+      <div class="col-lg-4 col-sm-12 col-md-4">
+         <div class="box_main">
+            <div class="house_icon">
+            </div>
+            <h3 class="decorate_text"><i class="fa-sharp fa-solid fa-location-dot"></i>LOCATION</h3>
+            <p class="tation_text">Roshi-2, Kavre, Nepal</p>
+            <div class="readmore_bt"><a href="{% url "contact" %}">Read More</a></div>
+         </div>
+      </div>
+      <div class="col-lg-4 col-sm-12 col-md-4">
+         <div class="box_main">
+            <div class="house_icon">
+            </div>
+            <h3 class="decorate_text"><i class="fa-solid fa-phone"></i>PHONE</h3>
+            <p class="tation_text">Mobile:(+977) 9812148315</p>
+            <div class="readmore_bt"><a href="#">Read More</a></div>
+         </div>
+      </div>
+
+      <div class="col-lg-4 col-sm-12 col-md-4">
+         <div class="box_main">
+            <div class="house_icon">
+            </div>
+            <h3 class="decorate_text"><i class="fa-solid fa-envelope"></i>EMAIL</h3>
+            <p class="tation_text">Email: loxans@gmail.com </p>
+            <div class="readmore_bt"><a href="#">Read More</a></div>
+         </div>
+      </div>
+
+      <div class="contact_section_2 layout_padding">
+         <div class="container-fluid">
+            <div class="row">
+               <div class="col-md-6 padding_0">
+                  <div class="form-container form-container-1">
+                     <form method="POST" action="{% url 'contact' %}">
+                        {% csrf_token %}
+
+                        <h1 style="color: white; font-size: 50px; border-bottom: 3px solid #f76d37;"
+                           class="text-center"><b>GET IN TOUCH</b></h1>
+
+                        <div class="form-container">
+                           <div class="form">
+                              <input required="" placeholder="Name" type="text" class="input" name="name">
+                              <input required="" placeholder="Email" type="email" class="input" name="email">
+                              <input required="" placeholder="Phone Number" type="tel" class="input" name="number">
+                              <textarea required="" placeholder="Say Hello" rows="10" cols="30" id="message"
+                                 name="message" class="textarea"></textarea>
+                              <div class="button-container">
+                                 <input type="submit" value="send" class="send-button">
+                              </div>
+                           </div>
+                        </div>
+                     </form>
+                  </div>
+
+               </div>
+               <div class="col-md-6 padding_0">
+                  <div class="map-responsive">
+                     <h1 style="color: black; font-size: 50px;" class="text-center"><b>OUR LOCATION</b></h1>
+
+                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d132916.98809003067!2d85.5644648948853!3d27.459429407053754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb0b8c0fababa1%3A0xec3442a960ab9348!2sBahubali%20jharana!5e1!3m2!1sen!2snp!4v1763372179563!5m2!1sen!2snp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+{% endblock main %}

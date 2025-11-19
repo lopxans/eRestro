@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% block main %}
+
+<h1 class="page-title">Update Role: {{ user.username }}</h1>
+
+<div class="form-section layout_padding">
+    <div class="form-container">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="checkbox-group">
+                <label class="custom-checkbox">
+                    <input type="checkbox" name="is_staff" {% if user.is_staff %}checked{% endif %}>
+                    <span class="checkmark"></span>
+                    Staff
+                </label>
+
+                <label class="custom-checkbox">
+                    <input type="checkbox" name="is_superuser" {% if user.is_superuser %}checked{% endif %}>
+                    <span class="checkmark"></span>
+                    Superuser
+                </label>
+            </div>
+            <button type="submit" class="submit-btn">Update</button>
+        </form>
+
+        <a href="{% url 'manage_users' %}" class="back-link">← Back to list</a>
+    </div>
+</div>
+
+<style>
+    /* ===========================
+   Page title style (Contact vibe)
+=========================== */
+    .page-title {
+        text-align: center;
+        font-size: 40px;
+        font-weight: bold;
+        color: #f76d37;
+        margin-bottom: 30px;
+        border-bottom: 3px solid #f76d37;
+        display: inline-block;
+    }
+
+    /* Form section container */
+    .form-section {
+        padding: 20px 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    /* Form container styling */
+    .form-container {
+        max-width: 400px;
+        width: 100%;
+        background: #fff8f2;
+        padding: 30px 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Checkbox group */
+    .checkbox-group {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .custom-checkbox {
+        position: relative;
+        padding-left: 30px;
+        cursor: pointer;
+        font-size: 16px;
+        user-select: none;
+        transition: color 0.3s;
+    }
+
+    .custom-checkbox input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .custom-checkbox .checkmark {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 20px;
+        width: 20px;
+        background-color: #eee;
+        border-radius: 5px;
+        transition: background 0.3s;
+    }
+
+    .custom-checkbox input:checked~.checkmark {
+        background: #f76d37;
+    }
+
+    .custom-checkbox .checkmark:after {
+        content: "";
+        position: absolute;
+        display: none;
+    }
+
+    .custom-checkbox input:checked~.checkmark:after {
+        display: block;
+    }
+
+    .custom-checkbox .checkmark:after {
+        left: 6px;
+        top: 2px;
+        width: 6px;
+        height: 12px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+
+    /* Submit button */
+    .submit-btn {
+        width: 100%;
+        padding: 10px 0;
+        background: #f76d37;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.3s;
+    }
+
+    .submit-btn:hover {
+        background: #f55a1c;
+        transform: scale(1.05);
+    }
+
+    /* Back link */
+    .back-link {
+        display: block;
+        margin-top: 20px;
+        text-align: center;
+        color: #555;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .back-link:hover {
+        color: #f76d37;
+    }
+
+    /* Fade-in animation */
+    @keyframes fadeDown {
+        0% {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .page-title {
+        animation: fadeDown 0.6s ease;
+    }
+</style>
+
+{% endblock %}
